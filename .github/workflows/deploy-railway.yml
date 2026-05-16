@@ -1,0 +1,42 @@
+# Deploys this repo to Railway when you add a project token.
+# Setup: https://docs.railway.com/guides/public-api#project-tokens
+#
+# GitHub → Settings → Secrets and variables → Actions:
+#   RAILWAY_TOKEN   = Project token from Railway (Project → Settings → Tokens)
+#
+# GitHub → Settings → Variables → Actions:
+#   RAILWAY_SERVICE = exact service name to deploy (e.g. "web" or "student-care")
+#
+# First time: create the project + MySQL + empty service in Railway, link this repo,
+# then paste the service name into RAILWAY_SERVICE.
+
+name: Deploy to Railway
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    container: ghcr.io/railwayapp/cli:latest
+    env:
+      RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Deploy (skip if token not configured)
+        env:
+          SVC: ${{ vars.RAILWAY_SERVICE }}
+        run: |
+          if [ -z "$RAILWAY_TOKEN" ]; then
+            echo "RAILWAY_TOKEN secret not set — skipping deploy."
+            exit 0
+          fi
+          if [ -z "$SVC" ]; then
+            echo "RAILWAY_SERVICE variable not set — skipping deploy."
+            echo "Add repository variable RAILWAY_SERVICE with your Railway service name."
+            exit 0
+          fi
+          railway up --ci --service "$SVC"

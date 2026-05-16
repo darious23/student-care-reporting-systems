@@ -1,0 +1,31 @@
+================================================================================
+  FASTEST WAY TO GET A LIVE URL (Railway) — you must do these steps in browser
+================================================================================
+
+I cannot log into Railway for you. This takes about 5–10 minutes:
+
+1) Open https://railway.app and sign up (GitHub login is fine).
+
+2) New Project → "Deploy from GitHub repo"
+   → Allow Railway to access GitHub → pick: student-care-reporting-systems
+
+3) Railway will detect the Dockerfile. Add a MySQL database:
+   → "+ New" or "Create" → Database → Add MySQL
+
+4) Open your WEB service → Variables → "Add reference" / connect variables from
+   MySQL (MYSQLHOST, MYSQLUSER, MYSQLPASSWORD, MYSQLDATABASE, MYSQLPORT).
+   The PHP app reads these automatically (see includes/db_config.php).
+
+5) Still on WEB service → Volumes → Add volume:
+   Mount path: /var/www/html/uploads
+   (Keeps student upload photos after redeploy.)
+
+6) Wait for deploy → open the generated URL → visit:
+     https://YOUR-URL/install.php
+   once. Then change admin passwords and block public /install.php in production.
+
+Optional: GitHub Actions deploy — see .github/workflows/deploy-railway.yml
+(Add RAILWAY_TOKEN secret and RAILWAY_SERVICE variable.)
+
+More detail: DEPLOY.md
+================================================================================

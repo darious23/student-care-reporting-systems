@@ -2,7 +2,7 @@
 require_once __DIR__ . '/includes/db_config.php';
 
 $p = db_settings();
-$conn = new mysqli($p['host'], $p['user'], $p['pass'], $p['name']);
+$conn = new mysqli($p['host'], $p['user'], $p['pass'], $p['name'], $p['port']);
 if ($conn->connect_error) {
     die("Connection failed. Start XAMPP MySQL and run <a href='install.php'>install.php</a> once.");
 }

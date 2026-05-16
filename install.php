@@ -6,9 +6,9 @@
 require_once __DIR__ . '/includes/db_config.php';
 
 $p = db_settings();
-$conn = @new mysqli($p['host'], $p['user'], $p['pass'], $p['name']);
+$conn = @new mysqli($p['host'], $p['user'], $p['pass'], $p['name'], $p['port']);
 if ($conn->connect_error) {
-    $conn = new mysqli($p['host'], $p['user'], $p['pass']);
+    $conn = new mysqli($p['host'], $p['user'], $p['pass'], '', $p['port']);
     if ($conn->connect_error) {
         die('MySQL connection failed: ' . htmlspecialchars($conn->connect_error));
     }
